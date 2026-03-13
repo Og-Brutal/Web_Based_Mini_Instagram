@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Instagram — Social Experience</title>
+    <meta name="description" content="A beautiful social media experience built with DSA — Mini Instagram">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <div id="app">
+        <!-- ============ AUTH VIEW ============ -->
+        <div id="auth-view" class="view active-view">
+            <div class="auth-container">
+                <div class="auth-left">
+                    <div class="auth-brand-art">
+                        <div class="brand-phone">
+                            <div class="phone-screen">
+                                <div class="phone-post-mock">
+                                    <div class="mock-avatar-row">
+                                        <div class="mock-avatar"></div>
+                                        <div class="mock-lines">
+                                            <div class="mock-line w60"></div>
+                                            <div class="mock-line w40"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-image shimmer"></div>
+                                    <div class="mock-line w80 mt12"></div>
+                                    <div class="mock-line w50 mt8"></div>
+                                </div>
+                                <div class="phone-post-mock">
+                                    <div class="mock-avatar-row">
+                                        <div class="mock-avatar a2"></div>
+                                        <div class="mock-lines">
+                                            <div class="mock-line w50"></div>
+                                            <div class="mock-line w30"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-image shimmer s2"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <h1 class="brand-headline">Connect.<br><span class="gradient-text">Share.</span><br>Inspire.</h1>
+                        <p class="brand-sub">A social experience powered by Data Structures & Algorithms</p>
+                    </div>
+                </div>
+
+                <div class="auth-right">
+                    <div class="glass-card auth-card" id="auth-card">
+                        <div class="auth-logo">
+                            <div class="logo-icon-wrap">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <h2 class="logo-text">Mini Instagram</h2>
+                            <p class="logo-tagline">Your social world, reimagined</p>
+                        </div>
+
+                        <!-- Login Form -->
+                        <div id="login-form" class="auth-form">
+                            <div class="input-group">
+                                <div class="input-icon"><i class="fa-regular fa-user"></i></div>
+                                <input type="text" id="login-username" placeholder="Username" class="app-input" autocomplete="off">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-icon"><i class="fa-solid fa-lock"></i></div>
+                                <input type="password" id="login-password" placeholder="Password" class="app-input">
+                            </div>
+                            <button id="btn-login" class="btn-primary pulse-hover">
+                                <span>Log In</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <div class="divider"><span>OR</span></div>
+                            <p class="auth-switch">New here? <span id="go-to-signup" class="link-gradient">Create an account</span></p>
+                        </div>
+
+                        <!-- Signup Form -->
+                        <div id="signup-form" class="auth-form hidden">
+                            <div class="input-group">
+                                <div class="input-icon"><i class="fa-regular fa-user"></i></div>
+                                <input type="text" id="signup-username" placeholder="Choose a username" class="app-input" autocomplete="off">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-icon"><i class="fa-solid fa-lock"></i></div>
+                                <input type="password" id="signup-password" placeholder="Create password (min 4 chars)" class="app-input">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <input type="text" id="signup-city" placeholder="Your city" class="app-input" autocomplete="off">
+                            </div>
+                            <button id="btn-signup" class="btn-primary pulse-hover">
+                                <span>Create Account</span>
+                                <i class="fa-solid fa-user-plus"></i>
+                            </button>
+                            <div class="divider"><span>OR</span></div>
+                            <p class="auth-switch">Already a member? <span id="go-to-login" class="link-gradient">Log in</span></p>
+                        </div>
+
+                        <div id="auth-message" class="toast hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ DASHBOARD VIEW ============ -->
+        <div id="dashboard-view" class="view hidden">
+            <!-- Sidebar -->
+            <nav class="sidebar" id="sidebar">
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo-icon">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <span class="sidebar-text brand-name">Mini Insta</span>
+                </div>
+
+                <div class="nav-menu">
+                    <a href="#" class="nav-link active" data-target="home-feed" id="nav-home">
+                        <div class="nav-link-icon"><i class="fa-solid fa-house"></i></div>
+                        <span class="sidebar-text">Home</span>
+                    </a>
+                    <a href="#" class="nav-link" data-target="search-section" id="nav-search">
+                        <div class="nav-link-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <span class="sidebar-text">Explore</span>
+                    </a>
+                    <a href="#" class="nav-link" data-target="post-section" id="nav-create">
+                        <div class="nav-link-icon create-icon"><i class="fa-solid fa-plus"></i></div>
+                        <span class="sidebar-text">Create</span>
+                    </a>
+                    <a href="#" class="nav-link" data-target="messages-section" id="nav-messages">
+                        <div class="nav-link-icon"><i class="fa-brands fa-facebook-messenger"></i></div>
+                        <span class="sidebar-text">Messages</span>
+                    </a>
+                    <a href="#" class="nav-link" data-target="notifications-section" id="nav-activity">
+                        <div class="nav-link-icon">
+                            <i class="fa-solid fa-heart"></i>
+                            <span id="notif-badge" class="notif-dot hidden"></span>
+                        </div>
+                        <span class="sidebar-text">Activity</span>
+                    </a>
+                    <a href="#" class="nav-link" data-target="profile-section" id="nav-profile">
+                        <div class="nav-link-icon"><i class="fa-solid fa-circle-user"></i></div>
+                        <span class="sidebar-text">Profile</span>
+                    </a>
+                </div>
+
+                <div class="nav-footer">
+                    <div class="logged-user-card">
+                        <div class="avatar-sm gradient-avatar">
+                            <span id="sidebar-avatar-letter"></span>
+                        </div>
+                        <div class="sidebar-text user-meta">
+                            <span class="user-display-name" id="user-display-name"></span>
+                            <span class="user-status">Online</span>
+                        </div>
+                    </div>
+                    <a href="#" class="nav-link logout-link" id="btn-logout">
+                        <div class="nav-link-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+                        <span class="sidebar-text">Log Out</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content" id="main-content">
+                <!-- ===== HOME FEED ===== -->
+                <section id="home-feed" class="content-section active-section">
+                    <div class="section-top">
+                        <h1 class="section-title">Feed</h1>
+                        <div class="pill-tabs">
+                            <button class="pill active" data-feed="all">
+                                <i class="fa-solid fa-globe"></i> All Posts
+                            </button>
+                            <button class="pill" data-feed="own">
+                                <i class="fa-solid fa-bookmark"></i> My Posts
+                            </button>
+                        </div>
+                    </div>
+                    <div id="posts-container" class="posts-grid">
+                        <!-- Posts injected via JS -->
+                    </div>
+                </section>
+
+                <!-- ===== SEARCH / EXPLORE ===== -->
+                <section id="search-section" class="content-section">
+                    <div class="section-top">
+                        <h1 class="section-title">Explore</h1>
+                    </div>
+                    <div class="search-bar glass-card">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" class="search-field" placeholder="Search users by name...">
+                        <button id="btn-search" class="search-btn">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="search-results" class="results-container"></div>
+                </section>
+
+                <!-- ===== CREATE POST ===== -->
+                <section id="post-section" class="content-section">
+                    <div class="section-top">
+                        <h1 class="section-title">Create Post</h1>
+                    </div>
+                    <div class="create-post-card glass-card">
+                        <div class="create-post-header">
+                            <div class="avatar-sm gradient-avatar">
+                                <span id="create-avatar-letter"></span>
+                            </div>
+                            <span id="create-display-name" class="create-name"></span>
+                        </div>
+                        <textarea id="post-content" class="post-textarea" placeholder="What's on your mind? Share your thoughts..."></textarea>
+                        <div id="media-preview-container" class="hidden"></div>
+                        <input type="file" id="media-upload-input" accept="image/*,video/*" class="hidden">
+                        <div class="create-post-footer">
+                            <div class="post-attachments">
+                                <button class="attach-btn" title="Photo/Video" onclick="document.getElementById('media-upload-input').click();">
+                                    <i class="fa-regular fa-image"></i>
+                                </button>
+                                <button class="attach-btn" title="Location"><i class="fa-solid fa-location-dot"></i></button>
+                            </div>
+                            <button id="btn-create-post" class="btn-primary">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Share Post</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== MESSAGES ===== -->
+                <section id="messages-section" class="content-section">
+                    <div class="messages-layout">
+                        <div class="inbox-panel glass-card">
+                            <div class="inbox-header">
+                                <h2>Messages</h2>
+                                <button class="icon-btn"><i class="fa-regular fa-pen-to-square"></i></button>
+                            </div>
+                            <div id="followers-list-chat" class="inbox-list">
+                                <!-- Followers injected via JS -->
+                            </div>
+                        </div>
+                        <div class="chat-panel glass-card">
+                            <div id="active-chat-header" class="chat-header hidden">
+                                <div class="chat-user-info">
+                                    <div class="avatar-sm gradient-avatar">
+                                        <span id="chat-avatar-letter"></span>
+                                    </div>
+                                    <div>
+                                        <h3 id="chat-partner-name">User Name</h3>
+                                        <span class="online-status">Active now</span>
+                                    </div>
+                                </div>
+                                <button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button>
+                            </div>
+                            <div id="chat-messages" class="chat-body">
+                                <div class="empty-chat">
+                                    <div class="empty-chat-icon">
+                                        <i class="fa-regular fa-paper-plane"></i>
+                                    </div>
+                                    <h3>Your Messages</h3>
+                                    <p>Select a follower to start chatting</p>
+                                </div>
+                            </div>
+                            <div id="chat-input-area" class="chat-compose hidden">
+                                <div class="compose-bar">
+                                    <button class="icon-btn emoji-btn"><i class="fa-regular fa-face-smile"></i></button>
+                                    <input type="text" id="chat-input" class="compose-input" placeholder="Type a message...">
+                                    <button id="btn-send-msg" class="send-btn">
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== ACTIVITY (Notifications & Requests) ===== -->
+                <section id="notifications-section" class="content-section">
+                    <div class="section-top">
+                        <h1 class="section-title">Activity</h1>
+                    </div>
+                    <div class="activity-layout">
+                        <div class="glass-card activity-card">
+                            <div class="activity-card-header">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <h3>Follow Requests</h3>
+                            </div>
+                            <div id="follow-requests-list" class="activity-list">
+                                <!-- Requests here -->
+                            </div>
+                        </div>
+                        <div class="glass-card activity-card">
+                            <div class="activity-card-header">
+                                <i class="fa-solid fa-bell"></i>
+                                <h3>Notifications</h3>
+                            </div>
+                            <div id="notifications-list" class="activity-list">
+                                <!-- Notifications here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== PROFILE ===== -->
+                <section id="profile-section" class="content-section">
+                    <div class="profile-banner">
+                        <div class="banner-gradient"></div>
+                    </div>
+                    <div class="profile-card glass-card">
+                        <div class="profile-top">
+                            <div class="profile-avatar-wrap">
+                                <div class="profile-avatar gradient-avatar">
+                                    <span id="profile-avatar-letter"></span>
+                                </div>
+                                <div class="avatar-ring"></div>
+                            </div>
+                            <div class="profile-details">
+                                <h1 id="profile-username">Username</h1>
+                                <p id="profile-city" class="profile-location">
+                                    <i class="fa-solid fa-location-dot"></i> City
+                                </p>
+                            </div>
+                            <div class="profile-stats-row">
+                                <div class="stat-item">
+                                    <span class="stat-value" id="stat-posts">0</span>
+                                    <span class="stat-label">Posts</span>
+                                </div>
+                                <div class="stat-divider"></div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="stat-followers">0</span>
+                                    <span class="stat-label">Followers</span>
+                                </div>
+                                <div class="stat-divider"></div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="stat-following">0</span>
+                                    <span class="stat-label">Following</span>
+                                </div>
+                            </div>
+                            <div id="profile-action-btns" class="profile-action-btns"></div>
+                        </div>
+                    </div>
+                    <div class="profile-tabs">
+                        <button class="profile-tab active" data-profile-tab="posts">
+                            <i class="fa-solid fa-table-cells"></i> Posts
+                        </button>
+                        <button class="profile-tab" data-profile-tab="followers">
+                            <i class="fa-solid fa-users"></i> Followers
+                        </button>
+                    </div>
+                    <div id="profile-content-area" class="profile-content">
+                        <!-- Profile Posts or Followers -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
